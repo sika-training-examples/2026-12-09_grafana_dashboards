@@ -2,29 +2,50 @@
   "apiVersion": "dashboard.grafana.app/v2",
   "kind": "Dashboard",
   "metadata": {
-    "name": "node-exporter"
+    "name": "node-exporter",
+    "namespace": "default",
+    "uid": "0a2463dc-0afd-4afd-b316-2e0d29c362a8",
+    "resourceVersion": "1796813315790005",
+    "generation": 2,
+    "creationTimestamp": "2026-12-09T10:47:12Z",
+    "labels": {
+      "grafana.app/deprecatedInternalID": "412612920418304"
+    },
+    "annotations": {
+      "grafana.app/createdBy": "access-policy:service",
+      "grafana.app/folder": "bg6qu7ztgyqrkd",
+      "grafana.app/managedBy": "classic-file-provisioning",
+      "grafana.app/managerId": "default",
+      "grafana.app/sourceChecksum": "215b88fca473e2a964c75ec356f83f27",
+      "grafana.app/sourcePath": "/dashboards/node-exporter.json",
+      "grafana.app/sourceTimestamp": "1796813310000",
+      "grafana.app/updatedBy": "access-policy:service",
+      "grafana.app/updatedTimestamp": "2026-12-09T10:48:35Z",
+      "grafana.app/folderTitle": "GitOps",
+      "grafana.app/folderUrl": "/dashboards/f/bg6qu7ztgyqrkd/gitops"
+    }
   },
   "spec": {
     "annotations": [
       {
         "kind": "AnnotationQuery",
         "spec": {
+          "builtIn": true,
+          "enable": true,
+          "hide": true,
+          "iconColor": "rgba(0, 211, 255, 1)",
+          "name": "Annotations & Alerts",
           "query": {
-            "kind": "DataQuery",
             "group": "grafana",
-            "version": "v0",
+            "kind": "DataQuery",
             "spec": {
               "limit": 100,
               "matchAny": false,
               "tags": [],
               "type": "dashboard"
-            }
-          },
-          "enable": true,
-          "hide": true,
-          "iconColor": "rgba(0, 211, 255, 1)",
-          "name": "Annotations & Alerts",
-          "builtIn": true
+            },
+            "version": "v0"
+          }
         }
       }
     ],
@@ -34,10 +55,6 @@
       "panel-nodes": {
         "kind": "Panel",
         "spec": {
-          "id": 1,
-          "title": "Nodes",
-          "description": "Current CPU, memory and root filesystem (/) usage of every node.",
-          "links": [],
           "data": {
             "kind": "QueryGroup",
             "spec": {
@@ -45,130 +62,116 @@
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
                       "datasource": {
                         "name": "${prometheus}"
                       },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
                         "expr": "100 * (1 - avg by (instance) (rate(node_cpu_seconds_total{job=~\"$job\", instance=~\"$instance\", mode=\"idle\"}[$__rate_interval])))",
-                        "instant": true,
-                        "range": false,
                         "format": "table",
-                        "legendFormat": "__auto"
-                      }
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
                     },
-                    "refId": "A",
-                    "hidden": false
+                    "refId": "A"
                   }
                 },
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
                       "datasource": {
                         "name": "${prometheus}"
                       },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
                         "expr": "100 * (1 - max by (instance) (node_memory_MemAvailable_bytes{job=~\"$job\", instance=~\"$instance\"} / node_memory_MemTotal_bytes{job=~\"$job\", instance=~\"$instance\"}))",
-                        "instant": true,
-                        "range": false,
                         "format": "table",
-                        "legendFormat": "__auto"
-                      }
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
                     },
-                    "refId": "B",
-                    "hidden": false
+                    "refId": "B"
                   }
                 },
                 {
                   "kind": "PanelQuery",
                   "spec": {
+                    "hidden": false,
                     "query": {
-                      "kind": "DataQuery",
-                      "group": "prometheus",
-                      "version": "v0",
                       "datasource": {
                         "name": "${prometheus}"
                       },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
                       "spec": {
                         "editorMode": "code",
                         "expr": "100 * (1 - max by (instance) (node_filesystem_avail_bytes{job=~\"$job\", instance=~\"$instance\", mountpoint=\"/\", fstype!=\"rootfs\"} / node_filesystem_size_bytes{job=~\"$job\", instance=~\"$instance\", mountpoint=\"/\", fstype!=\"rootfs\"}))",
-                        "instant": true,
-                        "range": false,
                         "format": "table",
-                        "legendFormat": "__auto"
-                      }
+                        "instant": true,
+                        "legendFormat": "__auto",
+                        "range": false
+                      },
+                      "version": "v0"
                     },
-                    "refId": "C",
-                    "hidden": false
+                    "refId": "C"
                   }
                 }
               ],
+              "queryOptions": {},
               "transformations": [
                 {
-                  "kind": "merge",
+                  "group": "merge",
+                  "kind": "Transformation",
                   "spec": {
-                    "id": "merge",
                     "options": {}
                   }
                 },
                 {
-                  "kind": "organize",
+                  "group": "organize",
+                  "kind": "Transformation",
                   "spec": {
-                    "id": "organize",
                     "options": {
                       "excludeByName": {
                         "Time": true
                       },
                       "indexByName": {
-                        "instance": 0,
                         "Value #A": 1,
                         "Value #B": 2,
-                        "Value #C": 3
+                        "Value #C": 3,
+                        "instance": 0
                       },
                       "renameByName": {
-                        "instance": "Node",
                         "Value #A": "CPU",
                         "Value #B": "Memory",
-                        "Value #C": "Disk (/)"
+                        "Value #C": "Disk (/)",
+                        "instance": "Node"
                       }
                     }
                   }
                 }
-              ],
-              "queryOptions": {}
+              ]
             }
           },
+          "description": "Current CPU, memory and root filesystem (/) usage of every node.",
+          "id": 1,
+          "links": [],
+          "title": "Nodes",
           "vizConfig": {
-            "kind": "VizConfig",
             "group": "table",
-            "version": "13.4.0",
+            "kind": "VizConfig",
             "spec": {
-              "options": {
-                "showHeader": true,
-                "cellHeight": "md",
-                "footer": {
-                  "show": false,
-                  "reducer": [
-                    "sum"
-                  ],
-                  "fields": ""
-                },
-                "sortBy": [
-                  {
-                    "displayName": "Node",
-                    "desc": false
-                  }
-                ]
-              },
               "fieldConfig": {
                 "defaults": {
                   "custom": {
@@ -176,7 +179,24 @@
                     "cellOptions": {
                       "type": "auto"
                     },
-                    "filterable": false
+                    "filterable": false,
+                    "footer": {
+                      "reducers": []
+                    },
+                    "inspect": false
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "green",
+                        "value": 0
+                      },
+                      {
+                        "color": "red",
+                        "value": 80
+                      }
+                    ]
                   }
                 },
                 "overrides": [
@@ -224,16 +244,16 @@
                           "mode": "absolute",
                           "steps": [
                             {
-                              "value": null,
-                              "color": "green"
+                              "color": "green",
+                              "value": 0
                             },
                             {
-                              "value": 70,
-                              "color": "orange"
+                              "color": "orange",
+                              "value": 70
                             },
                             {
-                              "value": 90,
-                              "color": "red"
+                              "color": "red",
+                              "value": 90
                             }
                           ]
                         }
@@ -247,16 +267,36 @@
                       {
                         "id": "custom.cellOptions",
                         "value": {
-                          "type": "gauge",
                           "mode": "basic",
+                          "type": "gauge",
                           "valueDisplayMode": "text"
                         }
                       }
                     ]
                   }
                 ]
+              },
+              "options": {
+                "cellHeight": "md",
+                "footer": {
+                  "fields": "",
+                  "reducer": [
+                    "sum"
+                  ],
+                  "show": false
+                },
+                "showHeader": true,
+                "showRowNumbers": false,
+                "sortBy": [
+                  {
+                    "desc": false,
+                    "displayName": "Node"
+                  }
+                ],
+                "zebraStriping": false
               }
-            }
+            },
+            "version": "13.4.0"
           }
         }
       }
@@ -268,14 +308,14 @@
           {
             "kind": "GridLayoutItem",
             "spec": {
-              "x": 0,
-              "y": 0,
-              "width": 24,
-              "height": 12,
               "element": {
                 "kind": "ElementReference",
                 "name": "panel-nodes"
-              }
+              },
+              "height": 12,
+              "width": 24,
+              "x": 0,
+              "y": 0
             }
           }
         ]
@@ -289,9 +329,6 @@
       "node_exporter"
     ],
     "timeSettings": {
-      "timezone": "browser",
-      "from": "now-1h",
-      "to": "now",
       "autoRefresh": "30s",
       "autoRefreshIntervals": [
         "5s",
@@ -305,39 +342,38 @@
         "2h",
         "1d"
       ],
+      "fiscalYearStartMonth": 0,
+      "from": "now-1h",
       "hideTimepicker": false,
-      "fiscalYearStartMonth": 0
+      "timezone": "browser",
+      "to": "now"
     },
     "title": "Simple Node Overview",
     "variables": [
       {
         "kind": "DatasourceVariable",
         "spec": {
-          "name": "prometheus",
-          "label": "Datasource",
-          "pluginId": "prometheus",
-          "refresh": "onDashboardLoad",
-          "regex": "",
+          "allowCustomValue": true,
           "current": {
             "text": "prom lab0",
             "value": "lab0"
           },
-          "options": [],
-          "multi": false,
-          "includeAll": false,
           "hide": "dontHide",
-          "skipUrlSync": false,
-          "allowCustomValue": true
+          "includeAll": false,
+          "label": "Datasource",
+          "multi": false,
+          "name": "prometheus",
+          "options": [],
+          "pluginId": "prometheus",
+          "refresh": "onDashboardLoad",
+          "regex": "",
+          "skipUrlSync": false
         }
       },
       {
         "kind": "QueryVariable",
         "spec": {
-          "name": "job",
-          "label": "Job",
-          "hide": "dontHide",
-          "refresh": "onTimeRangeChanged",
-          "skipUrlSync": false,
+          "allowCustomValue": true,
           "current": {
             "text": [
               "All"
@@ -346,36 +382,37 @@
               "$__all"
             ]
           },
+          "definition": "label_values(node_uname_info, job)",
+          "hide": "dontHide",
+          "includeAll": true,
+          "label": "Job",
+          "multi": true,
+          "name": "job",
           "options": [],
           "query": {
-            "kind": "DataQuery",
-            "group": "prometheus",
-            "version": "v0",
             "datasource": {
               "name": "${prometheus}"
             },
+            "group": "prometheus",
+            "kind": "DataQuery",
             "spec": {
               "qryType": 1,
               "query": "label_values(node_uname_info, job)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
-            }
+            },
+            "version": "v0"
           },
-          "definition": "label_values(node_uname_info, job)",
+          "refresh": "onTimeRangeChanged",
           "regex": "",
-          "sort": "alphabeticalAsc",
-          "multi": true,
-          "includeAll": true,
-          "allowCustomValue": true
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": "alphabeticalAsc"
         }
       },
       {
         "kind": "QueryVariable",
         "spec": {
-          "name": "instance",
-          "label": "Node",
-          "hide": "dontHide",
-          "refresh": "onTimeRangeChanged",
-          "skipUrlSync": false,
+          "allowCustomValue": true,
           "current": {
             "text": [
               "All"
@@ -384,26 +421,31 @@
               "$__all"
             ]
           },
+          "definition": "label_values(node_uname_info{job=~\"$job\"}, instance)",
+          "hide": "dontHide",
+          "includeAll": true,
+          "label": "Node",
+          "multi": true,
+          "name": "instance",
           "options": [],
           "query": {
-            "kind": "DataQuery",
-            "group": "prometheus",
-            "version": "v0",
             "datasource": {
               "name": "${prometheus}"
             },
+            "group": "prometheus",
+            "kind": "DataQuery",
             "spec": {
               "qryType": 1,
               "query": "label_values(node_uname_info{job=~\"$job\"}, instance)",
               "refId": "PrometheusVariableQueryEditor-VariableQuery"
-            }
+            },
+            "version": "v0"
           },
-          "definition": "label_values(node_uname_info{job=~\"$job\"}, instance)",
+          "refresh": "onTimeRangeChanged",
           "regex": "",
-          "sort": "alphabeticalAsc",
-          "multi": true,
-          "includeAll": true,
-          "allowCustomValue": true
+          "regexApplyTo": "value",
+          "skipUrlSync": false,
+          "sort": "alphabeticalAsc"
         }
       }
     ]
