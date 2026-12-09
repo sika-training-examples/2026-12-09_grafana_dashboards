@@ -54,5 +54,6 @@ groups:
           annotations: {}
           labels: {}
           isPaused: false
+          for: 0m
           notification_settings:
             receiver: webhook
