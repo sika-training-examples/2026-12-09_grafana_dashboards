@@ -2,6 +2,7 @@ apiVersion: 1
 providers:
   - name: default
     folder: GitOps
+    folderUid: gitops
     type: file
     options:
       path: /dashboards
