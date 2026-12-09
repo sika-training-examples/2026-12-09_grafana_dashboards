@@ -5,8 +5,8 @@
     "name": "node-exporter",
     "namespace": "default",
     "uid": "0a2463dc-0afd-4afd-b316-2e0d29c362a8",
-    "resourceVersion": "1796813393011996",
-    "generation": 3,
+    "resourceVersion": "1796813492310994",
+    "generation": 4,
     "creationTimestamp": "2026-12-09T10:47:12Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "412612920418304"
@@ -16,11 +16,11 @@
       "grafana.app/folder": "bg6qu7ztgyqrkd",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "default",
-      "grafana.app/sourceChecksum": "67efe3d1051b81d992ef3e7e64627549",
+      "grafana.app/sourceChecksum": "bc576ebb7433ab4e8d24f0bae6d01fd0",
       "grafana.app/sourcePath": "/dashboards/node-exporter.json",
-      "grafana.app/sourceTimestamp": "1796813387000",
+      "grafana.app/sourceTimestamp": "1796813487000",
       "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-12-09T10:49:53Z",
+      "grafana.app/updatedTimestamp": "2026-12-09T10:51:32Z",
       "grafana.app/folderTitle": "GitOps",
       "grafana.app/folderUrl": "/dashboards/f/bg6qu7ztgyqrkd/gitops"
     }
@@ -52,6 +52,87 @@
     "cursorSync": "Off",
     "editable": true,
     "elements": {
+      "panel-2": {
+        "kind": "Panel",
+        "spec": {
+          "data": {
+            "kind": "QueryGroup",
+            "spec": {
+              "queries": [
+                {
+                  "kind": "PanelQuery",
+                  "spec": {
+                    "hidden": false,
+                    "query": {
+                      "datasource": {
+                        "name": "lab0"
+                      },
+                      "group": "prometheus",
+                      "kind": "DataQuery",
+                      "spec": {
+                        "editorMode": "code",
+                        "expr": "count by (instance) (node_cpu_seconds_total{mode=\"idle\"})",
+                        "legendFormat": "__auto",
+                        "range": true
+                      },
+                      "version": "v0"
+                    },
+                    "refId": "A"
+                  }
+                }
+              ],
+              "queryOptions": {},
+              "transformations": []
+            }
+          },
+          "description": "",
+          "id": 2,
+          "links": [],
+          "title": "New panel",
+          "vizConfig": {
+            "group": "stat",
+            "kind": "VizConfig",
+            "spec": {
+              "fieldConfig": {
+                "defaults": {
+                  "color": {
+                    "fixedColor": "#ad46ff",
+                    "mode": "thresholds"
+                  },
+                  "thresholds": {
+                    "mode": "absolute",
+                    "steps": [
+                      {
+                        "color": "#919a90",
+                        "value": 0
+                      }
+                    ]
+                  }
+                },
+                "overrides": []
+              },
+              "options": {
+                "colorMode": "value",
+                "graphMode": "none",
+                "justifyMode": "auto",
+                "orientation": "auto",
+                "percentChangeColorMode": "standard",
+                "reduceOptions": {
+                  "calcs": [
+                    "lastNotNull"
+                  ],
+                  "fields": "",
+                  "values": false
+                },
+                "showPercentChange": false,
+                "textMode": "auto",
+                "wideLayout": true
+              }
+            },
+            "version": "13.4.0"
+          }
+        }
+      },
       "panel-nodes": {
         "kind": "Panel",
         "spec": {
@@ -312,10 +393,23 @@
                 "kind": "ElementReference",
                 "name": "panel-nodes"
               },
-              "height": 21,
+              "height": 8,
               "width": 24,
               "x": 0,
               "y": 0
+            }
+          },
+          {
+            "kind": "GridLayoutItem",
+            "spec": {
+              "element": {
+                "kind": "ElementReference",
+                "name": "panel-2"
+              },
+              "height": 8,
+              "width": 12,
+              "x": 0,
+              "y": 8
             }
           }
         ]
