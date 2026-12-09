@@ -1,0 +1,10 @@
+apiVersion: 1
+contactPoints:
+    - orgId: 1
+      name: webhook
+      receivers:
+        - uid: cg6r5nay7paf5e
+          type: webhook
+          settings:
+            url: https://webhook.site/5cb9560c-da32-4a13-903f-36ca9c632996
+          disableResolveMessage: false
