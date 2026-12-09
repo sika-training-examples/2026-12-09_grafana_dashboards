@@ -5,8 +5,8 @@
     "name": "node-exporter",
     "namespace": "default",
     "uid": "0a2463dc-0afd-4afd-b316-2e0d29c362a8",
-    "resourceVersion": "1796813492310994",
-    "generation": 4,
+    "resourceVersion": "1796814051039004",
+    "generation": 6,
     "creationTimestamp": "2026-12-09T10:47:12Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "412612920418304"
@@ -293,14 +293,14 @@
                         "id": "mappings",
                         "value": [
                           {
-                            "type": "regex",
                             "options": {
                               "pattern": "^([^.:]+).*$",
                               "result": {
-                                "text": "$1",
-                                "index": 0
+                                "index": 0,
+                                "text": "$1"
                               }
-                            }
+                            },
+                            "type": "regex"
                           }
                         ]
                       }
@@ -419,8 +419,8 @@
                 "kind": "ElementReference",
                 "name": "panel-2"
               },
-              "height": 8,
-              "width": 12,
+              "height": 7,
+              "width": 24,
               "x": 0,
               "y": 8
             }
