@@ -5,8 +5,8 @@
     "name": "node-exporter",
     "namespace": "default",
     "uid": "0a2463dc-0afd-4afd-b316-2e0d29c362a8",
-    "resourceVersion": "1796813315790005",
-    "generation": 2,
+    "resourceVersion": "1796813393011996",
+    "generation": 3,
     "creationTimestamp": "2026-12-09T10:47:12Z",
     "labels": {
       "grafana.app/deprecatedInternalID": "412612920418304"
@@ -16,11 +16,11 @@
       "grafana.app/folder": "bg6qu7ztgyqrkd",
       "grafana.app/managedBy": "classic-file-provisioning",
       "grafana.app/managerId": "default",
-      "grafana.app/sourceChecksum": "215b88fca473e2a964c75ec356f83f27",
+      "grafana.app/sourceChecksum": "67efe3d1051b81d992ef3e7e64627549",
       "grafana.app/sourcePath": "/dashboards/node-exporter.json",
-      "grafana.app/sourceTimestamp": "1796813310000",
+      "grafana.app/sourceTimestamp": "1796813387000",
       "grafana.app/updatedBy": "access-policy:service",
-      "grafana.app/updatedTimestamp": "2026-12-09T10:48:35Z",
+      "grafana.app/updatedTimestamp": "2026-12-09T10:49:53Z",
       "grafana.app/folderTitle": "GitOps",
       "grafana.app/folderUrl": "/dashboards/f/bg6qu7ztgyqrkd/gitops"
     }
@@ -312,7 +312,7 @@
                 "kind": "ElementReference",
                 "name": "panel-nodes"
               },
-              "height": 12,
+              "height": 21,
               "width": 24,
               "x": 0,
               "y": 0
