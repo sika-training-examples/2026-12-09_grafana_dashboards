@@ -69,7 +69,18 @@
                 }
               ],
               "queryOptions": {},
-              "transformations": []
+              "transformations": [
+                {
+                  "group": "renameByRegex",
+                  "kind": "Transformation",
+                  "spec": {
+                    "options": {
+                      "regex": "^([^.:]+).*$",
+                      "renamePattern": "$1"
+                    }
+                  }
+                }
+              ]
             }
           },
           "description": "",
@@ -277,6 +288,21 @@
                       {
                         "id": "custom.width",
                         "value": 260
+                      },
+                      {
+                        "id": "mappings",
+                        "value": [
+                          {
+                            "type": "regex",
+                            "options": {
+                              "pattern": "^([^.:]+).*$",
+                              "result": {
+                                "text": "$1",
+                                "index": 0
+                              }
+                            }
+                          }
+                        ]
                       }
                     ]
                   },
